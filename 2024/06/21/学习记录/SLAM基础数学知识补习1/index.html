@@ -96,7 +96,7 @@
 		</a>
 	</div>
 	<div class="kira-count">
-		<div><span>文章</span>134</div>
+		<div><span>文章</span>139</div>
 		<div><span>标签</span>16</div>
 		<div><span>分类</span>5</div>
 	</div>
@@ -294,7 +294,7 @@
             <a class="category-list-link" href="/categories/游戏评测/">
               游戏评测
             </a>
-            <span class="category-list-count">23</span>
+            <span class="category-list-count">24</span>
           </li>
         
       </ul>
@@ -318,7 +318,7 @@
 			文章归档
 		</h3>
 		<div class="kira-widget">
-			<ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a><span class="archive-list-count">27</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025</a><span class="archive-list-count">51</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024</a><span class="archive-list-count">28</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/">2022</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/">2021</a><span class="archive-list-count">13</span></li></ul>
+			<ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a><span class="archive-list-count">32</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025</a><span class="archive-list-count">51</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024</a><span class="archive-list-count">28</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/">2022</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/">2021</a><span class="archive-list-count">13</span></li></ul>
 		</div>
 	</div>
 
@@ -528,8 +528,7 @@ R2的位姿为$q_2 = [-0.5,0.4,-0.1,0.2]^T,t_2 = [-0.1,0.5,0.3]^T$。
 <figure class="highlight c++"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs C++"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">int</span> argc, <span class="hljs-type">char</span> **argv)</span></span>{<br>	Quaterniond q_1 = <span class="hljs-built_in">Quaterniond</span>(<span class="hljs-number">0.35</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.1</span>);<br>	Quaterniond q_2 = <span class="hljs-built_in">Quaterniond</span>(<span class="hljs-number">-0.5</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">-0.1</span>, <span class="hljs-number">0.2</span>);<br>	q_1.<span class="hljs-built_in">normalize</span>();<br>	q_2.<span class="hljs-built_in">normalize</span>();<br>	Vector3d t_1 = <span class="hljs-built_in">Vector3d</span>(<span class="hljs-number">0.3</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.1</span>);<br>	Vector3d t_2 = <span class="hljs-built_in">Vector3d</span>(<span class="hljs-number">-0.1</span>,<span class="hljs-number">0.5</span>,<span class="hljs-number">0.3</span>);<br>	Vector3d p = <span class="hljs-built_in">Vector3d</span>(<span class="hljs-number">0.5</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0.2</span>);<br>	<span class="hljs-comment">// 生成世界坐标系到两个坐标系各自的变换矩阵</span><br>	<span class="hljs-function">Isometry3d <span class="hljs-title">T1w</span><span class="hljs-params">(q_1)</span></span>;<br>	<span class="hljs-function">Isometry3d <span class="hljs-title">T2w</span><span class="hljs-params">(q_2)</span></span>;<br>	T1w.<span class="hljs-built_in">pretranslate</span>(t_1); <span class="hljs-comment">// 添加平移量</span><br>	T2w.<span class="hljs-built_in">pretranslate</span>(t_2);<br>	Vector3d p2 = T2w * T1w.<span class="hljs-built_in">inverse</span>() * p;<br>	cout &lt;&lt; <span class="hljs-string">"p2 = "</span> &lt;&lt; p2.<span class="hljs-built_in">transpose</span>() &lt;&lt; endl;<br><br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>}<br></code></pre></td></tr></tbody></table></figure>
 <h2><span id="%E5%8F%AF%E8%A7%86%E5%8C%96">可视化</span></h2>
 <p>安装pangolin</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs bash">git <span class="hljs-built_in">clone</span> https://github.com/stevenlovegrove/Pangolin.git<br><span class="hljs-built_in">cd</span> Pangolin<br><br>// 安装Pangolin所需依赖项<br>sudo apt-get install libglew-dev<br>sudo apt-get install libboost-dev libboost-thread-dev libboost-filesystem-dev<br>sudo apt-get install libepoxy-dev<br><br><br><span class="hljs-built_in">mkdir</span> build<br><span class="hljs-built_in">cd</span> build<br>cmake ..<br>make -j$(<span class="hljs-built_in">nproc</span>)<br>sudo make install<br></code></pre></td></tr></tbody></table></figure><!-- hexo injector body_end start --><script defer src="/companions/leda/src/fortuneweave-pet.js"></script>
-<script defer src="/companions/leda/blog.js"></script>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs bash">git <span class="hljs-built_in">clone</span> https://github.com/stevenlovegrove/Pangolin.git<br><span class="hljs-built_in">cd</span> Pangolin<br><br>// 安装Pangolin所需依赖项<br>sudo apt-get install libglew-dev<br>sudo apt-get install libboost-dev libboost-thread-dev libboost-filesystem-dev<br>sudo apt-get install libepoxy-dev<br><br><br><span class="hljs-built_in">mkdir</span> build<br><span class="hljs-built_in">cd</span> build<br>cmake ..<br>make -j$(<span class="hljs-built_in">nproc</span>)<br>sudo make install<br></code></pre></td></tr></tbody></table></figure><!-- hexo injector body_end start -->
 <!-- Mermaid Scripts -->
 <script>
 (function() {
@@ -558,7 +557,8 @@ R2的位姿为$q_2 = [-0.5,0.4,-0.1,0.2]^T,t_2 = [-0.1,0.5,0.3]^T$。
   };
   document.head.appendChild(mermaidScript);
 })();
-</script>
+</script><script defer src="/companions/leda/src/fortuneweave-pet.js"></script>
+<script defer src="/companions/leda/blog.js"></script>
 <!-- MathJax Lazy Load -->
 <script>
 (function () {
